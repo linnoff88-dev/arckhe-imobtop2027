@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Imobiliária 24h](guia/assets/banner-en.jpg)](https://inematds.github.io/imobtop2027/guia/en/)
+[![Imobiliária 24h](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/en/)
 
 ## 📖 User guide
 
-Start here for a nontechnical introduction: **https://inematds.github.io/imobtop2027/guia/en/**
+Start here for a nontechnical introduction: **https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/en/**
 
 > **Status as of 14/12/2026: The MVP (phases F1 and F2) has been built and tested in development with a
 > simulated AI engine and simulated channels.** Nothing is in production. Live WhatsApp, a paid model,
@@ -50,7 +50,7 @@ were fixed and covered by tests, and the follow-up review approved the changes (
 Requires Linux with Docker, `make`, [uv](https://docs.astral.sh/uv/) (installs Python), and Node.js with npm.
 
 ```bash
-git clone https://github.com/inematds/imobtop2027 && cd imobtop2027
+git clone https://github.com/linnoff88-dev/arckhe-imobtop2027 && cd imobtop2027
 make env          # creates .env with random secrets
 make demo         # database, API, sample data, dashboard, and simulated assistant
 make teste        # full test suite

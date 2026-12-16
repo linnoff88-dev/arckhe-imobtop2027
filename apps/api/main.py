@@ -23,7 +23,7 @@ async def ciclo(app: FastAPI):
     db.fechar_pools()
 
 
-app = FastAPI(title="Plataforma Imobiliária INEMA", version=VERSAO, lifespan=ciclo)
+app = FastAPI(title="Plataforma Imobiliária ARCKHÉ AI", version=VERSAO, lifespan=ciclo)
 app.include_router(rotas_nucleo)
 app.include_router(rotas_imoveis)
 app.include_router(rotas_canais)

@@ -51,7 +51,7 @@ Motivo de reduzir: 13 agentes em paralelo num repositório vazio geram conflito 
 contrato. Sete papéis com dono de pasta definido cobrem o MVP.
 
 **Modelo por papel:** A0 e A5 no nível mais alto disponível; A1 a A4 e A6 no nível executor (como define
-`~/.config/inema/modelos.env`). Quem escreveu não revisa: a revisão de fase é sempre de A5 em sessão
+`~/.config/arckhe/modelos.env`). Quem escreveu não revisa: a revisão de fase é sempre de A5 em sessão
 nova.
 
 ### 3.1 Regras para trabalhar em paralelo sem conflito

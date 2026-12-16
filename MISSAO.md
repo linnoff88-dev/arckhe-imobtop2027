@@ -6,7 +6,7 @@ Construir uma **plataforma imobiliária completa** (não reproduzir a Plaza): Sa
 
 ## Arquitetura geral do produto
 
-PLATAFORMA IMOBILIÁRIA INEMA — SaaS multiempresa e multimódulos
+PLATAFORMA IMOBILIÁRIA ARCKHÉ AI — SaaS multiempresa e multimódulos
 - Entradas: Site imobiliário · WhatsApp · Portais de imóveis
 - Orquestrador central de agentes: identificação da empresa, intenção, permissões e distribuição de tarefas
 - Agentes: Atendimento · Vendas · Locação · Administrativo · Marketing · Inteligência de mercado · Análise documental · Auditoria comercial · Captação de imóveis

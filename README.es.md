@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Imobiliária 24h](guia/assets/banner-es.jpg)](https://inematds.github.io/imobtop2027/guia/es/)
+[![Imobiliária 24h](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/es/)
 
 ## 📖 Guía de uso
 
-Empieza aquí, sin entrar en detalles técnicos: **https://inematds.github.io/imobtop2027/guia/es/**
+Empieza aquí, sin entrar en detalles técnicos: **https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/es/**
 
 > **Estado al 14/12/2026: MVP (fases F1 y F2) desarrollado y probado en un entorno de desarrollo, con el motor y los canales simulados.** Nada está en producción. Aún no se han utilizado WhatsApp real, un modelo de pago ni una inmobiliaria piloto. Esto depende de las decisiones P-01 a P-04 en [`ANTES_DE_USAR.md`](ANTES_DE_USAR.md).
 
@@ -36,7 +36,7 @@ Los resultados completos por criterio están en [`TESTES.md`](TESTES.md). Result
 Necesitas Linux con Docker, `make`, [uv](https://docs.astral.sh/uv/) (instala Python) y Node.js con npm.
 
 ```bash
-git clone https://github.com/inematds/imobtop2027 && cd imobtop2027
+git clone https://github.com/linnoff88-dev/arckhe-imobtop2027 && cd imobtop2027
 make env          # crea el .env con secretos aleatorios
 make demo         # base de datos, API, datos ficticios, panel y asistente simulado
 make teste        # suite de pruebas completa

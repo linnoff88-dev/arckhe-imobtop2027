@@ -1,8 +1,8 @@
-/* Tokens (DESIGN.md INEMA: cor só por variável; amarelo nunca é letra no claro; letra ≥ 14px). */
+/* Tokens (DESIGN.md ARCKHÉ AI: cor só por variável; amarelo nunca é letra no claro; letra ≥ 14px). */
 :root {
   --fundo: #f7f7f5; --superficie: #ffffff; --tinta: #0c0c10; --tinta-2: #4b4b55; --linha: #e4e4e0;
-  --marca: #FACC15; --marca-tinta: #1a1206; --link: #854d0e;
-  --bom: #15803d; --ruim: #b91c1c; --aviso: #a16207;
+  --marca: #6C67BD; --marca-tinta: #0a0a14; --link: #6C67BD;
+  --bom: #15803d; --ruim: #b91c1c; --aviso: #6C67BD;
   --raio-ctl: 10px; --raio-card: 14px;
   --fonte-titulo: "Sora", system-ui, sans-serif; --fonte: "Inter", system-ui, sans-serif;
 }
@@ -27,7 +27,7 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--linha); }
 th { font-size: .875rem; color: var(--tinta-2); font-weight: 600; }
 button, .botao { font: inherit; font-size: .95rem; padding: .5rem .9rem; border-radius: var(--raio-ctl); border: 1px solid var(--linha); background: var(--superficie); cursor: pointer; }
-button.primario { background: var(--marca); color: var(--marca-tinta); border-color: #EAB308; font-weight: 600; }
+button.primario { background: var(--marca); color: var(--marca-tinta); border-color: #6C67BD; font-weight: 600; }
 button:disabled { opacity: .55; cursor: default; }
 input, select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--linha); border-radius: var(--raio-ctl); width: 100%; }
 label { display: block; font-size: .875rem; color: var(--tinta-2); margin: .6rem 0 .2rem; }
@@ -43,10 +43,10 @@ label { display: block; font-size: .875rem; color: var(--tinta-2); margin: .6rem
 .duas { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 1rem; margin-top: .8rem; }
 .lista { max-height: 75vh; overflow: auto; padding: .4rem; }
 .item { display: block; width: 100%; text-align: left; margin-bottom: .3rem; }
-.item.ativo { border-color: #EAB308; background: #FEF9C3; }
+.item.ativo { border-color: #6C67BD; background: #6C67BD; }
 .mensagens { display: flex; flex-direction: column; gap: .4rem; margin: .8rem 0; max-height: 50vh; overflow: auto; }
 .m { padding: .5rem .7rem; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
-.m.entrada { align-self: flex-start; background: #f0f0ec; } .m.saida { align-self: flex-end; background: #FEF9C3; }
+.m.entrada { align-self: flex-start; background: #f0f0ec; } .m.saida { align-self: flex-end; background: #6C67BD; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 a.botao { text-decoration: none; color: var(--tinta); display: inline-block; }
 @media (max-width: 760px) { .duas { grid-template-columns: 1fr; } }

@@ -2,11 +2,11 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![Imobiliária 24h](guia/assets/banner.jpg)](https://inematds.github.io/imobtop2027/guia/)
+[![Imobiliária 24h](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/)
 
 ## 📖 Guia de uso
 
-Comece por aqui, sem parte técnica: **https://inematds.github.io/imobtop2027/guia/**
+Comece por aqui, sem parte técnica: **https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/**
 
 > **Estado em 14/12/2026: MVP (fases F1 e F2) construído e testado em desenvolvimento, com motor e canais
 > simulados.** Nada está em produção. Nenhum WhatsApp real, modelo pago ou imobiliária-piloto foi usado
@@ -44,7 +44,7 @@ Resultados completos por critério: [`TESTES.md`](TESTES.md). Suíte: **408 pass
 Precisa de Linux com Docker, `make`, [uv](https://docs.astral.sh/uv/) (instala o Python) e Node.js com npm.
 
 ```bash
-git clone https://github.com/inematds/imobtop2027 && cd imobtop2027
+git clone https://github.com/linnoff88-dev/arckhe-imobtop2027 && cd imobtop2027
 make env          # cria o .env com segredos aleatórios
 make demo         # banco, API, dados fictícios, painel e atendente simulado
 make teste        # suíte inteira

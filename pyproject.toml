@@ -1,7 +1,7 @@
 [project]
 name = "imobtop2027"
 version = "0.1.0"
-description = "Plataforma imobiliária INEMA — núcleo multiempresa (F1)"
+description = "Plataforma imobiliária ARCKHÉ AI — núcleo multiempresa (F1)"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",

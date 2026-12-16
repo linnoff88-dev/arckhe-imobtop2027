@@ -24,4 +24,4 @@ motivo e a alternativa descartada. O Nei pode derrubar qualquer uma; decisões q
 | D-16 | Agenda interna no MVP; Google Calendar como integração da F6 | Evita dependência de aprovação de app antes do piloto | Google Calendar desde o início | Piloto exigir |
 | D-17 | Cliente-alvo inicial: imobiliária pequena e corretor independente | Faixa não atendida por implantação de 28 dias e venda por demonstração | Disputar imobiliária média/grande com a Plaza | Piloto for de outro porte (P-03) |
 | D-18 | Documentos de controle: nesta fase existem README, PLANO, PROGRESSO, CONTINUAR, DECISOES, PENDENCIAS, CUSTOS; `falhas.md`, `lessons.md`, `TESTES.md` e `CHANGELOG.md` nascem na T1.01 | Ainda não há código, teste nem falha para registrar | Criar arquivos vazios agora | — |
-| D-19 | Commit local, sem remoto e sem publicação; autor `inematds <inematds@gmail.com>` | Regra da tarefa | — | P-09 |
+| D-19 | Commit local, sem remoto e sem publicação; autor `linnoff88-dev <linnoff88-dev@gmail.com>` | Regra da tarefa | — | P-09 |

@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imobiliária 24h — a IA atende à noite só com imóvel real e entrega a visita ao corretor</title>
 <meta name="description" content="O cliente da imobiliária pergunta às 23h e ninguém responde. Esta plataforma atende, mostra só imóveis reais e marca a visita para o corretor da vez.">
 <meta property="og:title" content="Imobiliária 24h: a IA atende, o corretor recebe a visita">
 <meta property="og:description" content="Plataforma de atendimento, CRM e agenda para imobiliárias. Código aberto e guia grátis.">
-<meta property="og:image" content="https://inematds.github.io/imobtop2027/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imobtop2027/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/imobtop2027/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/imobtop2027/guia/es/">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-imobtop2027/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,18 +19,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -54,7 +55,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -67,11 +68,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -183,7 +184,7 @@
   .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
   .msgs{display:grid;gap:10px;margin-top:6px}
   .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
-  .msg u{color:#53bdeb;text-decoration:underline}
+  .msg u{color:#697B93;text-decoration:underline}
   .lista{list-style:none;margin:0;padding:0}
   .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
   .lista li:first-child{border-top:none}
@@ -240,7 +241,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -309,9 +310,7 @@
   <span class="marca">
     <a class="logo" href="#top">🏠 Imobiliária 24h</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Seções"><a href="#jeitos">3 garantias</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
@@ -573,16 +572,16 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/imobtop2027 (o README, o TESTES.md e o ANTES_DE_USAR.md). Me explique em linguagem simples o que a plataforma faz, o que já foi testado e o que ainda falta para atender clientes de verdade. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, confira se tenho os programas que a parte "Instalação técnica" do README pede e me avise o que falta antes de instalar; rode "make demo"; abra http://localhost:8740/demo para eu conversar com o atendente simulado; depois abra o painel em http://localhost:3740 e me diga como entrar como dono da imobiliária de demonstração. Se eu quiser conferir os testes, rode "make teste". Não use nenhum modelo de IA pago nem WhatsApp real: a demonstração funciona com o atendente simulado.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-imobtop2027 (o README, o TESTES.md e o ANTES_DE_USAR.md). Me explique em linguagem simples o que a plataforma faz, o que já foi testado e o que ainda falta para atender clientes de verdade. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, confira se tenho os programas que a parte "Instalação técnica" do README pede e me avise o que falta antes de instalar; rode "make demo"; abra http://localhost:8740/demo para eu conversar com o atendente simulado; depois abra o painel em http://localhost:3740 e me diga como entrar como dono da imobiliária de demonstração. Se eu quiser conferir os testes, rode "make teste". Não use nenhum modelo de IA pago nem WhatsApp real: a demonstração funciona com o atendente simulado.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <h3 style="margin-top:34px">É isto que abre no seu computador</h3>
 <div class="telas"><figure><img alt="Chat do site: o cliente pede um apartamento de 2 quartos, a IA mostra três imóveis e marca a visita" loading="lazy" src="assets/tela-chat.jpg"/><figcaption>O chat: você escreve como cliente e a IA simulada responde.</figcaption></figure>
 <figure><img alt="Painel da imobiliária com a lista de conversas, incluindo a visita que acabou de ser marcada" loading="lazy" src="assets/tela-painel.jpg"/><figcaption>O painel: a mesma conversa aparece para a equipe.</figcaption></figure></div>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia o <a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">resultado dos testes</a> e as <a href="https://github.com/inematds/imobtop2027/blob/main/ANTES_DE_USAR.md" target="_blank" rel="noopener">decisões que faltam</a>.</p></div>
-<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador pronto. O repositório é <a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">github.com/inematds/imobtop2027</a>.</p></div>
-<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/imobtop2027/blob/main/README.md" target="_blank" rel="noopener">README</a>. As fases da construção estão no <a href="https://github.com/inematds/imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">plano</a>.</p></div>
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia o <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">resultado dos testes</a> e as <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/ANTES_DE_USAR.md" target="_blank" rel="noopener">decisões que faltam</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador pronto. O repositório é <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-imobtop2027</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/README.md" target="_blank" rel="noopener">README</a>. As fases da construção estão no <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">plano</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -597,7 +596,7 @@
 <div class="numero"><b>60 de 60</b><span>respostas barradas quando a IA de teste foi feita para mentir de propósito, em 10 jeitos diferentes de inventar.</span></div>
 <div class="numero"><b>32</b><span>tabelas em que os testes tentam pegar dado de outra imobiliária, sem conseguir.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Tudo com a IA e o WhatsApp simulados, num computador de desenvolvimento. Detalhe de cada teste no <a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">TESTES.md</a>. Nenhum número aqui vem de clientes reais.</p>
+<p class="sub" style="font-size:.93rem">Tudo com a IA e o WhatsApp simulados, num computador de desenvolvimento. Detalhe de cada teste no <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">TESTES.md</a>. Nenhum número aqui vem de clientes reais.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -617,16 +616,16 @@
 <h2>Quantos clientes a sua imobiliária perdeu porque ninguém respondeu no domingo?</h2>
 <p>O guia e o código da Imobiliária 24h são grátis. Você instala no seu computador.</p>
 <div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
-<p class="tresv"><a href="https://github.com/inematds/imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">O plano das fases</a><a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">Os testes</a><a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">O projeto no GitHub</a></p>
+<p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">O plano das fases</a><a href="https://github.com/linnoff88-dev/arckhe-imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">Os testes</a><a href="https://github.com/linnoff88-dev/arckhe-imobtop2027" target="_blank" rel="noopener">O projeto no GitHub</a></p>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
   <nav aria-label="Rodapé">
-    <span>Imobiliária 24h · kit do INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">GitHub</a>
+    <span>Imobiliária 24h · kit do ARCKHÉ AI</span>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-imobtop2027" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

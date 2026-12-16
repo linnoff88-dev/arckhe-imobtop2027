@@ -35,7 +35,7 @@ antes de atender cliente real (pendência P-08).
 | R-20 | **Assinaturas de ferramentas de desenvolvimento como motor de produção.** A missão proíbe quando os termos não permitem | — | Alto | Separação no desenho: assinatura só na construção; produção só com API contratada; teste automatizado garante que o adaptador de assinatura não existe no módulo de produção |
 | R-21 | **Cálculos de locação e leitura da Lei do Inquilinato.** Erro de multa ou de responsabilidade gera prejuízo e disputa | Média | Alto | Funções determinísticas com tabela de casos conferida por humano; sempre AL4; classificação de responsabilidade fora do escopo até revisão jurídica |
 | R-22 | **Publicidade imobiliária.** Anúncio e conteúdo gerados podem ter exigências do conselho da profissão (identificação do corretor/imobiliária) e não podem alterar característica real do imóvel | Média | Médio | Validador contra a ficha; aprovação humana (AL4); **regras do conselho não pesquisadas nesta rodada** |
-| R-23 | **Propriedade intelectual.** Copiar texto, tela ou marca da Plaza ou de outro concorrente | Baixa | Alto | A pesquisa registrou funções, não conteúdo; identidade própria (kit `inema-design`); nome de terceiros só em comparação factual |
+| R-23 | **Propriedade intelectual.** Copiar texto, tela ou marca da Plaza ou de outro concorrente | Baixa | Alto | A pesquisa registrou funções, não conteúdo; identidade própria (kit `arckhe-design`); nome de terceiros só em comparação factual |
 | R-24 | **Licenças.** Bibliotecas e a Evolution têm licenças próprias | Baixa | Médio | Não copiar código de terceiros; conferir licença de cada dependência na F1 |
 
 ## 3. O que depende de contratação ou credencial (resumo)
