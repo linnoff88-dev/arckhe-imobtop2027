@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from apps.api.rotas_canais import demo as rotas_demo
 from apps.api.rotas_canais import r as rotas_canais
 from apps.api.rotas_imoveis import r as rotas_imoveis
 from apps.api.rotas_nucleo import r as rotas_nucleo
@@ -26,6 +27,7 @@ app = FastAPI(title="Plataforma Imobiliária INEMA", version=VERSAO, lifespan=ci
 app.include_router(rotas_nucleo)
 app.include_router(rotas_imoveis)
 app.include_router(rotas_canais)
+app.include_router(rotas_demo)
 app.include_router(rotas_painel)
 
 

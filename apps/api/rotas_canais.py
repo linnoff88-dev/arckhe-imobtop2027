@@ -9,7 +9,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request, Response
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 
 from modulos.atendimento import orquestrador as orq
 from modulos.canais import credenciais, evolution, telegram, whatsapp_cloud
@@ -17,6 +17,7 @@ from modulos.nucleo import db
 from modulos.nucleo.config import RAIZ, env
 
 r = APIRouter(prefix="/canal", tags=["canais"])
+demo = APIRouter(tags=["demonstração"])
 log = logging.getLogger("canais")
 _janela: dict[str, deque] = defaultdict(deque)
 
@@ -94,6 +95,20 @@ def _site(chave: str):
 @r.get("/site/widget.js")
 def widget_js():
     return FileResponse(Path(RAIZ) / "apps" / "widget" / "widget.js", media_type="application/javascript")
+
+
+@demo.get("/demo", response_class=HTMLResponse)
+def pagina_demo() -> str:
+    """Página para conversar com o atendente na imobiliária de demonstração (404 sem `make semear-demo`)."""
+    _site("demo-widget")
+    return """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Imobiliária de demonstração</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:8vh auto;padding:0 20px;color:#18181b}</style></head>
+<body><h1>Imobiliária de demonstração</h1>
+<p>Clique em <b>Fale com a imobiliária</b>, no canto da tela, e escreva como um cliente. Por exemplo:</p>
+<p><b>Quero alugar um apartamento de 2 quartos</b></p>
+<p>A IA, os imóveis e os corretores são fictícios. A conversa aparece no painel, em Conversas.</p>
+<script src="/canal/site/widget.js" data-chave="demo-widget" data-api="" defer></script></body></html>"""
 
 
 @r.post("/site/{chave}/mensagens")

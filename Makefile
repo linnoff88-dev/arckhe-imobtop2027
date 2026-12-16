@@ -6,7 +6,8 @@ include .env.exemplo
 export
 
 .PHONY: env subir descer api migrar status-migracoes teste teste-rapido teste-isolamento \
-        sql-sem-contexto tabelas-sem-politica motor-sem-rede semear-demo
+        sql-sem-contexto tabelas-sem-politica motor-sem-rede semear-demo \
+        web-deps web-build web-fundo worker worker-fundo demo
 
 env:
 	@python3 scripts/criar_env.py
@@ -87,11 +88,27 @@ e2e-painel: PG_BANCO = imobtop_teste
 e2e-painel: migrar api-fundo web-fundo
 	IMOB_E2E=1 uv run pytest tests/e2e/test_painel_base.py tests/e2e/test_painel_telas.py
 
-web-build:
+# Dependências do painel (só baixa quando faltam)
+web-deps:
+	cd apps/web && { [ -x node_modules/.bin/next ] || npm ci --no-audit --no-fund; }
+
+web-build: web-deps
 	cd apps/web && npx next build
 
 worker:
 	$(PY) -m apps.worker.main
+
+worker-fundo:
+	@mkdir -p var
+	@-test -f var/worker.pid && kill $$(cat var/worker.pid) 2>/dev/null; true
+	@nohup $(PY) -m apps.worker.main > var/worker.log 2>&1 & echo $$! > var/worker.pid
+
+# Demonstração inteira, do zero: banco, API, dados fictícios, painel e atendente simulado.
+demo: subir semear-demo web-build web-fundo worker-fundo
+	@echo
+	@echo "Converse com o atendente simulado: http://localhost:$(API_PORTA)/demo"
+	@echo "Painel da imobiliária:            http://localhost:$(WEB_PORTA)"
+	@echo "Entrar no painel: dono@demo.local (a senha é a DEMO_SENHA do arquivo .env)"
 
 auditoria-demo:
 	$(PY) scripts/auditoria_demo.py

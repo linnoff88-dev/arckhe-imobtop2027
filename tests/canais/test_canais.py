@@ -177,6 +177,14 @@ def test_widget_limite_de_taxa_e_chave_desconhecida(imob):
     assert cli.post("/canal/site/nao-existe/mensagens", content="{}").status_code == 404
 
 
+def test_pagina_demo_so_existe_com_a_empresa_de_demonstracao(imob, monkeypatch):
+    from apps.api import rotas_canais
+    assert cli.get("/demo").status_code == 404
+    monkeypatch.setattr(rotas_canais, "_site", lambda chave: {"config": {}})
+    r = cli.get("/demo")
+    assert r.status_code == 200 and 'data-chave="demo-widget"' in r.text
+
+
 def test_widget_js_servido():
     r = cli.get("/canal/site/widget.js")
     assert r.status_code == 200 and "textContent" in r.text and "innerHTML = '" in r.text
