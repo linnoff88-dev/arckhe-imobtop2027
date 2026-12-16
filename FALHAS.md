@@ -2,6 +2,7 @@
 
 | data | o que quebrou | menor correção | prompt \| infra |
 |---|---|---|---|
+| 16/12/2026 | `make demo` sem `.env` criava o banco com as senhas de exemplo e a API usava as novas: anunciava sucesso com erro 500 | regra `.env:` no Makefile (o make recomeça com o arquivo criado) e saída com erro se `/saude` falhar; testar o pedido do guia ao pé da letra | infra |
 | 16/12/2026 | O revisor do guia seguiu o passo a passo em cópia limpa e o painel não abriu: `make web-build` supunha `node_modules` já instalado; o worker não era citado, então o chat não respondia | alvo `web-deps` (`npm ci` se faltar) e `make demo` num comando; teste passa a incluir o painel na cópia limpa | infra |
 | 2026-12-14 | 2ª conferência T1.13 (aprovada, 8): falsos positivos criados pelo conserto ("às 3 da tarde" virava 03:00; preço após frase com dois imóveis herdava o último; "dois mil metros" barrado como valor) | período lido antes de "às N"; só herda o código se a frase anterior citou um imóvel; extenso ignorado antes de metros/m² | prompt |
 | 2026-12-14 | Conferência T1.13: preço só era pareado com código da mesma frase ("O AP-101 é ótimo. Ele custa R$ 700.000" passava); hora antes da data ("15:00 do dia 15/12") conferida em separado; "amanhã", dia da semana, "9 da manhã" e valor por extenso não conferidos; agendar em AL1/AL3 prometia corretor sem avisar ninguém | preço pareado com o último código do texto; hora ligada à data por preposição; datas relativas cruzadas com a fonte; valor por extenso barrado; AL1/AL3 passa a conversa a corretor com o pedido | prompt |
