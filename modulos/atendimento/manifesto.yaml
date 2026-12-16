@@ -1,0 +1,5 @@
+id: atendimento
+nome: Atendimento IA
+versao: 0.1.0
+descricao: agente de atendimento 24h
+depende: [nucleo, motor, imoveis, crm, agenda]

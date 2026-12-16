@@ -1,0 +1,5 @@
+id: auditoria_comercial
+nome: Auditoria comercial
+versao: 0.1.0
+descricao: regras e relatório diário
+depende: [nucleo, crm, agenda]

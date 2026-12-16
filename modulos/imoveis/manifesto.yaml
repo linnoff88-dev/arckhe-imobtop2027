@@ -1,0 +1,5 @@
+id: imoveis
+nome: Imóveis
+versao: 0.1.0
+descricao: cadastro, importação, disponibilidade
+depende: [nucleo]

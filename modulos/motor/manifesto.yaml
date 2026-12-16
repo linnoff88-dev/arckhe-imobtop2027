@@ -1,0 +1,5 @@
+id: motor
+nome: Motor de produção
+versao: 0.1.0
+descricao: seleção de modelo, orçamento, registro de uso
+depende: [nucleo]

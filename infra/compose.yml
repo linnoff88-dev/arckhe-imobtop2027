@@ -1,0 +1,32 @@
+# Compose de desenvolvimento: só os serviços de estado (Postgres e MinIO).
+# A API roda no host pelo venv (make api). Imagens já presentes localmente (sem pull).
+name: imobtop2027
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${PG_SUPER_USUARIO}
+      POSTGRES_PASSWORD: ${PG_SUPER_SENHA}
+      POSTGRES_DB: ${PG_BANCO}
+    ports: ["127.0.0.1:${PG_PORTA}:5432"]
+    volumes: [pgdados:/var/lib/postgresql/data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_SUPER_USUARIO} -d ${PG_BANCO}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USUARIO}
+      MINIO_ROOT_PASSWORD: ${MINIO_SENHA}
+    ports: ["127.0.0.1:${MINIO_PORTA}:9000", "127.0.0.1:${MINIO_CONSOLE_PORTA}:9001"]
+    volumes: [miniodados:/data]
+    mem_limit: 256m
+    restart: unless-stopped
+volumes:
+  pgdados:
+  miniodados:

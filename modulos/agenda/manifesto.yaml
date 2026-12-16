@@ -1,0 +1,5 @@
+id: agenda
+nome: Agenda
+versao: 0.1.0
+descricao: visitas, confirmação, lembrete
+depende: [nucleo, crm]

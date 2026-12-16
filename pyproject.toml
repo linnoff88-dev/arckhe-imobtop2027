@@ -1,0 +1,27 @@
+[project]
+name = "imobtop2027"
+version = "0.1.0"
+description = "Plataforma imobiliária INEMA — núcleo multiempresa (F1)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "psycopg[binary]>=3.2",
+  "psycopg-pool>=3.2",
+  "argon2-cffi>=23.1",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+]
+
+[dependency-groups]
+dev = [
+    "playwright==1.63.0",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false

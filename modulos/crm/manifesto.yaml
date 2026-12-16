@@ -1,0 +1,5 @@
+id: crm
+nome: CRM
+versao: 0.1.0
+descricao: contatos, leads, funil, roleta
+depende: [nucleo]

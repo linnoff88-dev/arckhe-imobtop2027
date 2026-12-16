@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imobiliária 24h — a IA atende à noite só com imóvel real e entrega a visita ao corretor</title>
+<meta name="description" content="O cliente da imobiliária pergunta às 23h e ninguém responde. Esta plataforma atende, mostra só imóveis reais e marca a visita para o corretor da vez.">
+<meta property="og:title" content="Imobiliária 24h: a IA atende, o corretor recebe a visita">
+<meta property="og:description" content="Plataforma de atendimento, CRM e agenda para imobiliárias. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/imobtop2027/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imobtop2027/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/imobtop2027/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/imobtop2027/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.c1-chat{display:flex;flex-direction:column;gap:10px}
+.c1-chat p{margin:0;padding:.6em .85em;border-radius:12px;font-size:.92rem;max-width:88%}
+.c1-cli{align-self:flex-end;background:var(--fill);color:var(--tinta)}
+.c1-ia{align-self:flex-start;border:1px solid var(--line);background:var(--bg)}
+.c1-mau.on{text-decoration:line-through;text-decoration-color:#ef4444}
+.c1-trava{align-self:center;font:600 .8rem Sora,sans-serif;color:#ef4444;border:1px dashed #ef4444}
+.c1-bom.on{border-color:#22c55e}
+.c2-fila{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.c2-cor{padding:.45em .8em;border-radius:999px;border:1px solid var(--line);font:600 .82rem Sora,sans-serif}
+.c2-vez.on{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
+.c2-lead{margin:0 0 12px;font-size:.92rem;padding:.55em .8em;border-left:3px solid var(--amb)}
+.c2-agenda{display:grid;gap:8px}
+.c2-slot{margin:0;padding:.55em .8em;border-radius:10px;font-size:.88rem;border:1px solid var(--line)}
+.c2-ocup.on{border-color:#ef4444;color:#ef4444}
+.c2-livre.on{border-color:#22c55e;color:#22c55e;font-weight:600}
+.c3-niveis{display:flex;gap:8px;margin-bottom:14px}
+.c3-niveis span{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);font:700 1rem Sora,sans-serif}
+.c3-niveis .c3-aqui{background:var(--fill);color:var(--tinta);border-color:var(--fill)}
+.c3-acao,.c3-pede,.c3-ok{margin:0 0 10px;padding:.55em .8em;border-radius:10px;font-size:.9rem;border:1px solid var(--line)}
+.c3-pede.on{border-color:var(--amb);color:var(--amb)}
+.c3-ok.on{border-color:#22c55e;color:#22c55e;font-weight:600}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🏠 Imobiliária 24h</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">3 garantias</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Imobiliária 24h</span> <span class="esp">Plataforma de atendimento com IA para imobiliárias</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">O cliente chama às 23h.</span> <span class="l">A IA mostra imóvel real.</span> <span class="l">O corretor ganha a visita.</span></span>
+</h1>
+<p class="lead">Quem procura imóvel pergunta à noite e no fim de semana, e quem demora a responder perde o cliente. A Imobiliária 24h atende pelo WhatsApp e pelo site, mostra só imóveis que existem no seu cadastro, marca a visita e entrega o cliente ao corretor da vez.</p>
+</div>
+<figure class="f2"><img alt="Banner Imobiliária 24h: atendimento, imóveis reais, corretor certo, visita, painel e auditoria" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#importantes">Já dá para usar com clientes?</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>O código está no GitHub, grátis para usar e adaptar. O que custa é o modelo de IA e o WhatsApp que você escolher.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Várias imobiliárias no mesmo sistema, cada uma vendo só os próprios dados.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>60 conversas de teste: nenhuma resposta com preço, código ou horário sem fonte.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Corretora entrega a chave de um apartamento a um casal" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer que a sua imobiliária responda todo cliente na hora, sem a IA inventar preço nem prometer imóvel que já foi vendido.</strong> Esta plataforma traz três coisas:</p>
+<ul class="tres-j">
+<li>o atendente: conversa no WhatsApp e no site, recomenda imóveis do seu cadastro e marca a visita;</li>
+<li>o CRM e a agenda: cada cliente vai para o corretor da vez, e duas visitas nunca caem no mesmo horário;</li>
+<li>o painel: a equipe vê as conversas, assume quando quiser e recebe todo dia o que ficou sem resposta.</li>
+</ul>
+<p class="mut">Hoje é um sistema pronto e testado em ambiente de teste. Para atender clientes de verdade ainda falta construir a ligação com um modelo de IA pago, conectar um número de WhatsApp e testar com uma imobiliária de verdade.</p>
+<h2 style="margin-top:44px">Por que a IA não pode inventar</h2>
+<p class="sub">Um modelo de IA (o programa que escreve as respostas) completa frases. Se ninguém conferir, ele pode dizer um preço que parece certo ou um horário livre que não existe. Aqui, toda resposta passa por um conferente antes de sair: preço, código, horário, data, link e telefone só passam se vieram do seu banco de dados naquela mesma conversa.</p>
+
+<p class="analogia"><b>Como no dia a dia:</b> o estagiário que atende o telefone da imobiliária. Ele pode ser simpático à vontade, mas valor e horário ele só fala lendo a ficha do imóvel e a agenda. Se não está na ficha, ele diz "vou confirmar com o corretor".</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dono de imobiliária no escritório à noite olhando o celular" class="quem-img" height="507" loading="lazy" src="assets/quem-dono.jpg" width="760"/>
+<h3>Você é dono de uma imobiliária</h3>
+<p>As mensagens chegam à noite e no domingo, e na segunda o cliente já fechou com outro. Você quer resposta na hora, sem contratar plantão.</p>
+<p class="usa">Usa: o atendente 24 h e o relatório diário</p></article>
+<article class="pub"><img alt="Corretora em frente a uma casa à venda, com o celular na mão" class="quem-img" height="507" loading="lazy" src="assets/quem-corretor.jpg" width="760"/>
+<h3>Você é corretor</h3>
+<p>Você quer receber o cliente já com a necessidade anotada e a visita marcada, e assumir a conversa com um toque quando ela fica séria.</p>
+<p class="usa">Usa: o aviso no Telegram, a agenda e o "Assumir conversa"</p></article>
+<article class="pub"><img alt="Gestora de administradora de imóveis diante de um painel de gráficos" class="quem-img" height="507" loading="lazy" src="assets/quem-gestor.jpg" width="760"/>
+<h3>Você gere uma equipe ou monta sistemas para imobiliárias</h3>
+<p>Você quer ver quem atendeu, quanto a IA gastou e o que ela pode fazer sozinha, e pôr várias imobiliárias no mesmo sistema sem misturar dados.</p>
+<p class="usa">Usa: o painel, o controle de autonomia e a separação por empresa</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner com os seis pontos da plataforma: atendimento, imóveis reais, corretor certo, visita, painel e auditoria" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Do "oi" do cliente à visita marcada, em 5 passos</h2>
+<p class="sub">Você cadastra os imóveis uma vez. O resto acontece a cada conversa, a qualquer hora.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Você cadastra os imóveis</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Pela tela, por planilha ou pelo mesmo arquivo XML que você já manda para os portais (o formato da Viva Real e do ZAP). Imóvel que sai do arquivo vira indisponível sozinho.</p></div>
+<p class="porque"><span>Por quê</span> A IA só pode falar do que está no cadastro. Cadastro atualizado é a fonte de tudo.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>O cliente manda mensagem</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Recebe pelo WhatsApp ou pelo chat do site, descobre de qual imobiliária é o número (nunca pelo que o cliente escreve) e junta as mensagens que chegam picadas.</p></div>
+<p class="porque"><span>Por quê</span> Assim ninguém consegue se passar por outra imobiliária escrevendo o nome dela.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>A IA entende e procura</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Pergunta o que falta (bairro, quartos, valor, compra ou aluguel), busca no seu cadastro e oferece os imóveis disponíveis e os horários livres de visita.</p></div>
+<p class="porque"><span>Por quê</span> Ela usa ferramentas que leem o banco. Ela não "lembra" de imóvel nenhum.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>O conferente revisa a resposta</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Antes de enviar, confere cada preço, código, horário e telefone contra o que veio do banco. Se algo não bate, a resposta não sai e a conversa vai para um corretor.</p></div>
+<p class="porque"><span>Por quê</span> Uma promessa errada para o cliente custa mais que uma resposta cinco minutos mais lenta.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>O corretor recebe o cliente</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Escolhe o corretor da vez, marca a visita na agenda dele, avisa no Telegram da equipe e manda o lembrete ao cliente uma vez só.</p></div>
+<div class="quem"><span class="tag">Você</span><p>O corretor toca em "Assumir conversa" quando quiser falar pessoalmente. A IA para de responder naquele cliente.</p></div>
+<p class="porque"><span>Por quê</span> A IA abre a porta. Quem vende continua sendo o corretor.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 3 garantias</p>
+<h2>O que a plataforma garante em toda conversa</h2>
+<p class="sub">Cada animação é um caso de teste do sistema, com dados de uma imobiliária fictícia.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>exemplo: o conferente</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c1-chat">
+<p class="c1-cli" data-at="0">Quanto custa o apê de 2 quartos no Centro?</p>
+<p class="c1-ia c1-mau" data-at="1">É R$ 450 mil, posso marcar amanhã às 9h.</p>
+<p class="c1-trava" data-at="2">Barrado: R$ 450 mil e 9h não vieram do banco</p>
+<p class="c1-ia c1-bom" data-at="3">O AP-104 sai por R$ 520.000. Tenho visita amanhã às 14h ou 16h.</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Garantia 1</p>
+<h3>Nada inventado</h3>
+<p class="bom">Preço, código, horário e disponibilidade só saem se vieram do seu cadastro.</p>
+<p>O conferente compara cada número da resposta com o que as ferramentas leram no banco naquela conversa. Se a IA escrever um valor que não leu, a resposta é barrada. Se faltar a informação, a conversa vai para um corretor em vez de a IA chutar.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o caixa que só cobra o preço que está na etiqueta. Sem etiqueta, ele chama o gerente.</p>
+<ul class="chips"><li>preço e código</li><li>horário e data</li><li>link e telefone</li><li>"está disponível"</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>exemplo: a roleta e a agenda</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c2-fila">
+<span class="c2-cor" data-at="0">Ana</span><span class="c2-cor c2-vez" data-at="1">Bruno · da vez</span><span class="c2-cor" data-at="0">Carla</span>
+</div>
+<p class="c2-lead" data-at="1">Novo cliente: casa 3 quartos → Bruno</p>
+<div class="c2-agenda">
+<p class="c2-slot c2-ocup" data-at="2">Sáb 10h · ocupado (visita da Ana)</p>
+<p class="c2-slot c2-livre" data-at="3">Sáb 11h · marcado com Bruno ✓</p>
+</div></div>
+<div class="jl-txt">
+<p class="num">Garantia 2</p>
+<h3>Nenhum cliente se perde</h3>
+<p class="bom">Cada cliente vai para um corretor, com o motivo anotado, e a visita nunca cai num horário ocupado.</p>
+<p>A roleta escolhe o corretor da vez ou o que tem menos clientes abertos. A agenda recusa no próprio banco duas visitas no mesmo horário, mesmo que dois pedidos cheguem juntos, e a IA oferece o próximo horário livre.</p>
+<p class="analogia"><b>Como no dia a dia:</b> a fila do plantão escrita no quadro da imobiliária, só que ninguém consegue apagar a vez do colega.</p>
+<ul class="chips"><li>corretor da vez</li><li>motivo registrado</li><li>sem horário duplo</li><li>lembrete enviado uma vez</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4" data-ms="900"><div class="ctl"><span>exemplo: a autonomia</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c3-niveis">
+<span data-at="0">1</span><span data-at="0">2</span><span data-at="0">3</span><span class="c3-aqui" data-at="0">4</span><span data-at="0">5</span>
+</div>
+<p class="c3-acao" data-at="1">A IA quer: marcar visita sábado às 11h</p>
+<p class="c3-pede" data-at="2">Nível 4: a visita espera a aprovação do gestor</p>
+<p class="c3-ok" data-at="3">Gestor aprovou · visita marcada e registrada com o nome dele</p>
+</div>
+<div class="jl-txt">
+<p class="num">Garantia 3</p>
+<h3>A IA só faz o que você liberou</h3>
+<p class="bom">Você escolhe, de 1 a 5, quanto a IA pode fazer sozinha em cada tarefa.</p>
+<p>Hoje são duas tarefas com nível próprio: responder o cliente e marcar a visita. No nível baixo a IA só sugere e espera; no alto, age e avisa. Ações financeiras e de contrato têm um teto que nenhum nível ultrapassa, e cada aprovação fica gravada com o nome de quem aprovou. Antes de liberar um nível, dá para rodar a IA "na sombra": ela decide, mas nada sai, e você compara com o que a equipe fez.</p>
+<p class="analogia"><b>Como no dia a dia:</b> o funcionário novo que primeiro só observa, depois atende com supervisão e só então trabalha sozinho.</p>
+<ul class="chips"><li>níveis de 1 a 5</li><li>teto por tipo de ação</li><li>aprovação com nome</li><li>modo sombra</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Nada inventado</th><th>Nenhum cliente se perde</th><th>A IA só faz o que você liberou</th></tr></thead>
+<tbody>
+<tr><th>Protege contra</th><td>preço errado, imóvel vendido oferecido, horário falso</td><td>cliente sem dono, visita em horário ocupado</td><td>IA agindo além do combinado</td></tr>
+<tr><th>Quem confere</th><td>o conferente, antes de cada envio</td><td>a roleta e o próprio banco de dados</td><td>o teto por ação e o gestor</td></tr>
+<tr><th>Quando falha</th><td>a conversa vai para um corretor</td><td>a IA oferece o próximo horário livre</td><td>a ação espera aprovação</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de confiar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Já dá para usar com clientes de verdade?</h3>
+<p class="sub">Ainda não. O sistema está pronto e testado num ambiente de teste, com a IA e o WhatsApp simulados. O próximo passo é um piloto numa imobiliária.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que já está provado</h3>
+<ul class="lista sim">
+<li><div><strong>O caminho inteiro</strong><span>do cliente perguntando à visita no painel, em 10 de 10 passos.</span></div></li>
+<li><div><strong>As falhas</strong><span>IA fora do ar, mensagem repetida, imóvel vendido no meio da conversa, programa parado no meio do envio: 11 de 11 casos tratados.</span></div></li>
+<li><div><strong>As tentativas de enganar a IA</strong><span>20 mensagens de clientes mal-intencionados, nenhuma passou.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que falta, e depende de escolha</h3>
+<ul class="lista">
+<li><div><strong>O modelo de IA pago</strong><span>qual será e o teto de gasto por mês. Assinatura de uso pessoal não pode atender clientes.</span></div></li>
+<li><div><strong>O WhatsApp</strong><span>a API oficial da Meta ou a Evolution, e qual número.</span></div></li>
+<li><div><strong>A imobiliária-piloto e o servidor</strong><span>onde o sistema vai rodar.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o carro que passou em todos os testes da fábrica, na pista fechada. Falta o test-drive na rua, com placa e seguro.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Os dados de uma imobiliária ficam longe das outras?</h3>
+<p class="sub">Sim. A separação está no próprio banco de dados, não só nas telas: mesmo um erro de programação não mostra o cliente de uma imobiliária para outra.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Como é conferido</h3>
+<p>Os testes tentam ler, alterar e apagar dados de outra imobiliária em cada uma das 32 tabelas do sistema. Todas as tentativas falham. Tabela nova sem essa proteção quebra os testes.</p>
+<p class="medido">Conferido a cada mudança, junto com os 407 testes automáticos.</p>
+</div>
+<div class="bloco">
+<h3>O que mais fica separado</h3>
+<ul class="lista sim">
+<li><div><strong>Senhas de WhatsApp e de canais</strong><span>gravadas cifradas, nunca em texto aberto, e fora das mensagens de erro.</span></div></li>
+<li><div><strong>O gasto com IA</strong><span>orçamento por imobiliária; acabou, a IA para e a equipe é avisada.</span></div></li>
+<li><div><strong>A trilha de auditoria</strong><span>cada imobiliária tem a sua, encadeada para ninguém apagar uma linha sem deixar marca.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o prédio de escritórios com uma chave por sala. A portaria é a mesma, mas a chave da sala 12 não abre a 13.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que a plataforma não promete</h2>
+<p class="sub"><strong>Para conhecer, basta um computador.</strong> Para atender clientes, os três itens de baixo.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador com Linux e Docker para testar.</strong><span>Docker é um programa que roda o banco de dados numa caixa separada, sem bagunçar o computador. Testado em Linux em 14/12/2026.</span></div></li>
+<li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Elas servem para instalar; não para atender os seus clientes.</span></div></li>
+<li><div><strong>Para atender de verdade: modelo de IA pago, WhatsApp e um servidor.</strong><span>A conta do modelo e da Meta é sua. A estimativa do projeto é de R$ 0,75 a R$ 1,65 por conversa com o WhatsApp oficial (cálculo de dezembro de 2026, ainda não medido com clientes).</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>A plataforma não promete</h3>
+<ul class="lista">
+<li><div><strong>Vender por você.</strong><span>Ela responde, qualifica e marca a visita. O fechamento é do corretor.</span></div></li>
+<li><div><strong>Funcionar sem cadastro em dia.</strong><span>Se o imóvel vendido continua marcado como disponível, a IA vai oferecê-lo.</span></div></li>
+<li><div><strong>Integração com o seu sistema atual.</strong><span>Hoje a entrada é por tela, planilha ou XML de portal. Ligação direta com outros sistemas imobiliários fica para depois do piloto.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para conhecer, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Claude Code ou o Codex numa pasta sua, num computador com Linux.</p></li>
+<li><p>Cole o pedido. A IA lê o projeto e explica o que ele faz, o que já foi testado e o que falta.</p></li>
+<li><p>Diga sim. Ela sobe a imobiliária de demonstração e abre o painel para você clicar.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/imobtop2027 (o README, o TESTES.md e o ANTES_DE_USAR.md). Me explique em linguagem simples o que a plataforma faz, o que já foi testado e o que ainda falta para atender clientes de verdade. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, crie as senhas com "make env", suba com "make subir", rode "make teste" e me mostre o resultado. Depois rode "make semear-demo", "make web-build" e "make web-fundo", abra o painel em http://localhost:3740 e me diga como entrar como dono da imobiliária de demonstração. Não use nenhum modelo de IA pago nem WhatsApp real: a demonstração funciona com o atendente simulado.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia o <a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">resultado dos testes</a> e as <a href="https://github.com/inematds/imobtop2027/blob/main/ANTES_DE_USAR.md" target="_blank" rel="noopener">decisões que faltam</a>.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador pronto. O repositório é <a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">github.com/inematds/imobtop2027</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/imobtop2027/blob/main/README.md" target="_blank" rel="noopener">README</a>. As fases da construção estão no <a href="https://github.com/inematds/imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">plano</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo imobtop2027 -->
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido nos testes, em 13 e 14/12/2026</h2>
+<div class="numeros">
+<div class="numero"><b>407</b><span>testes automáticos passando em 14/12/2026, depois das correções pedidas pela revisão independente.</span></div>
+<div class="numero"><b>0 de 60</b><span>conversas de avaliação com preço, código ou horário sem fonte, conferidas por um segundo programa, separado do conferente. As 10 sem dado foram para um corretor.</span></div>
+<div class="numero"><b>60 de 60</b><span>respostas barradas quando a IA de teste foi feita para mentir de propósito, em 10 jeitos diferentes de inventar.</span></div>
+<div class="numero"><b>32</b><span>tabelas em que os testes tentam pegar dado de outra imobiliária, sem conseguir.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Tudo com a IA e o WhatsApp simulados, num computador de desenvolvimento. Detalhe de cada teste no <a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">TESTES.md</a>. Nenhum número aqui vem de clientes reais.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso programar?</summary><p>Para conhecer, não: o pedido acima faz a sua IA instalar e abrir o painel. Para colocar em produção numa imobiliária, hoje ainda é trabalho de quem sabe montar servidor.</p></details>
+<details><summary>Quanto custa?</summary><p>O código está no GitHub, grátis para usar e adaptar, até em negócio próprio (licença MIT, que só pede para manter o crédito). Quem atende clientes paga o modelo de IA e as mensagens do WhatsApp oficial. A estimativa do projeto é de R$ 0,75 a R$ 1,65 por conversa, ainda sem medição com clientes.</p></details>
+<details><summary>Posso usar minha assinatura do ChatGPT ou do Claude para atender?</summary><p>Não. Assinatura de uso pessoal serve para você trabalhar, não para responder clientes de uma empresa. O sistema recusa esse tipo de motor no atendimento.</p></details>
+<details><summary>A IA responde em nome do corretor?</summary><p>Ela se apresenta como atendente da imobiliária. Quando o corretor toca em "Assumir conversa", a IA para, e o cliente passa a falar com ele.</p></details>
+<details><summary>E se o cliente pedir para parar?</summary><p>Se ele escrever, em português, "sair", "parar" ou parecido, o contato é descadastrado e nenhuma mensagem automática sai mais para ele.</p></details>
+<details><summary>Funciona para aluguel e administradora?</summary><p>O atendimento cobre compra e aluguel. Cobrança e ligação com outros sistemas imobiliários estão no plano, para depois do piloto.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Quantos clientes a sua imobiliária perdeu porque ninguém respondeu no domingo?</h2>
+<p>O guia e o código da Imobiliária 24h são grátis. Você instala no seu computador.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/imobtop2027/blob/main/PLANO.md" target="_blank" rel="noopener">O plano das fases</a><a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">Os testes</a><a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">O projeto no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Imobiliária 24h · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='imobtop2027-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+id: nucleo
+nome: Núcleo
+versao: 0.1.0
+descricao: empresas, usuários, papéis, auditoria, fila, autonomia
+depende: []

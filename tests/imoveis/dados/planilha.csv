@@ -1,0 +1,7 @@
+codigo;finalidade;tipo;titulo;cidade;bairro;preco_venda;preco_aluguel;quartos;vagas;area_m2;fotos
+P1;venda;apartamento;Apartamento 2 quartos;Curitiba;Batel;650.000,00;;2;1;68;https://f/p1a.jpg|https://f/p1b.jpg
+P2;locacao;casa;Casa com quintal;Curitiba;Bacacheri;;3.200,00;3;2;140;
+P3;venda;mansão;Tipo inválido;Curitiba;Centro;100000;;1;0;40;
+P4;venda;apartamento;Sem preço de venda;Curitiba;Centro;;;1;0;40;
+P1;venda;apartamento;Repetido no arquivo;Curitiba;Batel;1;;2;1;68;
+P5;ambos;sala;Sala comercial;Curitiba;Centro;300000;1800;0;1;35;

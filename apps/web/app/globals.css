@@ -1,0 +1,52 @@
+/* Tokens (DESIGN.md INEMA: cor só por variável; amarelo nunca é letra no claro; letra ≥ 14px). */
+:root {
+  --fundo: #f7f7f5; --superficie: #ffffff; --tinta: #0c0c10; --tinta-2: #4b4b55; --linha: #e4e4e0;
+  --marca: #FACC15; --marca-tinta: #1a1206; --link: #854d0e;
+  --bom: #15803d; --ruim: #b91c1c; --aviso: #a16207;
+  --raio-ctl: 10px; --raio-card: 14px;
+  --fonte-titulo: "Sora", system-ui, sans-serif; --fonte: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 var(--fonte); }
+h1, h2, h3 { font-family: var(--fonte-titulo); margin: 0 0 .5rem; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; }
+a { color: var(--link); text-decoration-color: var(--marca); text-decoration-thickness: 3px; }
+.casca { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.menu { background: var(--tinta); color: #fff; padding: 1.2rem 1rem; display: flex; flex-direction: column; gap: .25rem; }
+.menu .marca { font-family: var(--fonte-titulo); font-weight: 700; margin-bottom: 1rem; }
+.menu .marca span { background: var(--marca); color: var(--marca-tinta); padding: 0 .35rem; border-radius: 6px; }
+.menu a { color: #fff; text-decoration: none; padding: .45rem .6rem; border-radius: var(--raio-ctl); font-size: .95rem; }
+.menu a[aria-current="page"], .menu a:hover { background: #26262e; }
+.menu .rodape { margin-top: auto; font-size: .875rem; color: #c9c9d1; }
+main { padding: 1.5rem 2rem; max-width: 1160px; }
+.card { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-card); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.numero { font-family: var(--fonte-titulo); font-size: 1.8rem; font-weight: 700; }
+.rotulo { font-size: .875rem; color: var(--tinta-2); }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--linha); }
+th { font-size: .875rem; color: var(--tinta-2); font-weight: 600; }
+button, .botao { font: inherit; font-size: .95rem; padding: .5rem .9rem; border-radius: var(--raio-ctl); border: 1px solid var(--linha); background: var(--superficie); cursor: pointer; }
+button.primario { background: var(--marca); color: var(--marca-tinta); border-color: #EAB308; font-weight: 600; }
+button:disabled { opacity: .55; cursor: default; }
+input, select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--linha); border-radius: var(--raio-ctl); width: 100%; }
+label { display: block; font-size: .875rem; color: var(--tinta-2); margin: .6rem 0 .2rem; }
+.erro { color: var(--ruim); font-size: .95rem; } .ok { color: var(--bom); font-size: .95rem; }
+.estado { font-size: .875rem; font-weight: 600; } .estado.on { color: var(--bom); } .estado.off { color: var(--ruim); }
+.entrada { max-width: 380px; margin: 12vh auto; }
+.linha-acoes { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+@media (max-width: 760px) {
+  .casca { grid-template-columns: 1fr; }
+  .menu { flex-direction: row; flex-wrap: wrap; padding: .6rem; } .menu .rodape { margin: 0; width: 100%; }
+  main { padding: 1rem; } table { font-size: .9rem; }
+}
+.duas { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 1rem; margin-top: .8rem; }
+.lista { max-height: 75vh; overflow: auto; padding: .4rem; }
+.item { display: block; width: 100%; text-align: left; margin-bottom: .3rem; }
+.item.ativo { border-color: #EAB308; background: #FEF9C3; }
+.mensagens { display: flex; flex-direction: column; gap: .4rem; margin: .8rem 0; max-height: 50vh; overflow: auto; }
+.m { padding: .5rem .7rem; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+.m.entrada { align-self: flex-start; background: #f0f0ec; } .m.saida { align-self: flex-end; background: #FEF9C3; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+a.botao { text-decoration: none; color: var(--tinta); display: inline-block; }
+@media (max-width: 760px) { .duas { grid-template-columns: 1fr; } }

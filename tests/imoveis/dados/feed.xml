@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync">
+  <Listings>
+    <Listing>
+      <ListingID>X1</ListingID><Title>Apartamento com sacada</Title><TransactionType>For Sale</TransactionType>
+      <Media><Item medium="image">https://f/x1.jpg</Item></Media>
+      <Details><PropertyType>Residential / Apartment</PropertyType><Description>Perto do parque</Description>
+        <ListPrice currency="BRL">720000</ListPrice><PropertyAdministrationFee>650</PropertyAdministrationFee>
+        <YearlyTax>2400</YearlyTax><LivingArea unit="square metres">82</LivingArea>
+        <Bedrooms>3</Bedrooms><Bathrooms>2</Bathrooms><Suites>1</Suites><Garage>2</Garage></Details>
+      <Location><City>Curitiba</City><Neighborhood>Água Verde</Neighborhood></Location>
+    </Listing>
+    <Listing>
+      <ListingID>X2</ListingID><Title>Casa para alugar</Title><TransactionType>For Rent</TransactionType>
+      <Details><PropertyType>Residential / Home</PropertyType><RentalPrice>4100</RentalPrice><Bedrooms>3</Bedrooms></Details>
+      <Location><City>Curitiba</City><Neighborhood>Bigorrilho</Neighborhood></Location>
+    </Listing>
+    <Listing>
+      <ListingID>X3</ListingID><Title>Sem cidade</Title><TransactionType>For Sale</TransactionType>
+      <Details><PropertyType>Residential / Apartment</PropertyType><ListPrice>100000</ListPrice></Details>
+      <Location><Neighborhood>Centro</Neighborhood></Location>
+    </Listing>
+  </Listings>
+</ListingDataFeed>
