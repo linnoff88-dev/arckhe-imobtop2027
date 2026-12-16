@@ -6,7 +6,7 @@
 <title>Imobiliária 24h — a IA atende à noite só com imóvel real e entrega a visita ao corretor</title>
 <meta name="description" content="O cliente da imobiliária pergunta às 23h e ninguém responde. Esta plataforma atende, mostra só imóveis reais e marca a visita para o corretor da vez.">
 <meta property="og:title" content="Imobiliária 24h: a IA atende, o corretor recebe a visita">
-<meta property="og:description" content="Plataforma de atendimento, CRM e agenda para imobiliárias. Grátis no inema.club.">
+<meta property="og:description" content="Plataforma de atendimento, CRM e agenda para imobiliárias. Código aberto e guia grátis.">
 <meta property="og:image" content="https://inematds.github.io/imobtop2027/guia/assets/banner.jpg">
 <link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/imobtop2027/guia/">
 <link rel="alternate" hreflang="en" href="https://inematds.github.io/imobtop2027/guia/en/">
@@ -301,6 +301,7 @@
 .c3-acao,.c3-pede,.c3-ok{margin:0 0 10px;padding:.55em .8em;border-radius:10px;font-size:.9rem;border:1px solid var(--line)}
 .c3-pede.on{border-color:var(--amb);color:var(--amb)}
 .c3-ok.on{border-color:#22c55e;color:#22c55e;font-weight:600}
+.telas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 26px}.telas img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line,#333)}.telas figure{margin:0}.telas figcaption{font-size:.9rem;opacity:.8;margin-top:6px}@media(max-width:640px){.telas{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -322,7 +323,7 @@
 <span class="marcao"><span class="nm">Imobiliária 24h</span> <span class="esp">Plataforma de atendimento com IA para imobiliárias</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">O cliente chama às 23h.</span> <span class="l">A IA mostra imóvel real.</span> <span class="l">O corretor ganha a visita.</span></span>
 </h1>
-<p class="lead">Quem procura imóvel pergunta à noite e no fim de semana, e quem demora a responder perde o cliente. A Imobiliária 24h atende pelo WhatsApp e pelo site, mostra só imóveis que existem no seu cadastro, marca a visita e entrega o cliente ao corretor da vez.</p>
+<p class="lead">Quem procura imóvel pergunta à noite e no fim de semana, e quem demora a responder perde o cliente. A Imobiliária 24h atende pelo WhatsApp e pelo site, mostra só imóveis que existem no seu cadastro, marca a visita e entrega o cliente ao corretor da vez. <strong>Hoje é uma demonstração para conhecer e usar de base: ainda não atende clientes reais.</strong></p>
 </div>
 <figure class="f2"><img alt="Banner Imobiliária 24h: atendimento, imóveis reais, corretor certo, visita, painel e auditoria" height="788" src="assets/banner.jpg" width="1400"/></figure>
 <div class="h-bot">
@@ -387,7 +388,7 @@
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>Você cadastra os imóveis</h3></header>
-<div class="quem"><span class="tag">Você</span><p>Pela tela, por planilha ou pelo mesmo arquivo XML que você já manda para os portais (o formato da Viva Real e do ZAP). Imóvel que sai do arquivo vira indisponível sozinho.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Você envia uma planilha ou o mesmo arquivo XML que já manda para os portais (o formato da Viva Real e do ZAP). Imóvel que sai do arquivo vira indisponível sozinho.</p></div>
 <p class="porque"><span>Por quê</span> A IA só pode falar do que está no cadastro. Cadastro atualizado é a fonte de tudo.</p>
 </article>
 <article class="passo">
@@ -468,7 +469,7 @@
 <p class="num">Garantia 3</p>
 <h3>A IA só faz o que você liberou</h3>
 <p class="bom">Você escolhe, de 1 a 5, quanto a IA pode fazer sozinha em cada tarefa.</p>
-<p>Hoje são duas tarefas com nível próprio: responder o cliente e marcar a visita. No nível baixo a IA só sugere e espera; no alto, age e avisa. Ações financeiras e de contrato têm um teto que nenhum nível ultrapassa, e cada aprovação fica gravada com o nome de quem aprovou. Antes de liberar um nível, dá para rodar a IA "na sombra": ela decide, mas nada sai, e você compara com o que a equipe fez.</p>
+<p>Hoje são duas tarefas com nível próprio: responder o cliente e marcar a visita. No nível 1 nada sai, é só rascunho. No 2, a IA sugere e uma pessoa decide. No 3, ela trabalha "na sombra": registra o que faria, sem fazer. No 4, faz depois que o gestor aprova. No 5, faz sozinha e deixa registrado. Ações financeiras e de contrato têm um teto que nenhum nível ultrapassa, e cada aprovação fica gravada com o nome de quem aprovou.</p>
 <p class="analogia"><b>Como no dia a dia:</b> o funcionário novo que primeiro só observa, depois atende com supervisão e só então trabalha sozinho.</p>
 <ul class="chips"><li>níveis de 1 a 5</li><li>teto por tipo de ação</li><li>aprovação com nome</li><li>modo sombra</li></ul>
 </div>
@@ -504,8 +505,8 @@
 <div class="bloco">
 <h3>O que falta, e depende de escolha</h3>
 <ul class="lista">
-<li><div><strong>O modelo de IA pago</strong><span>qual será e o teto de gasto por mês. Assinatura de uso pessoal não pode atender clientes.</span></div></li>
-<li><div><strong>O WhatsApp</strong><span>a API oficial da Meta ou a Evolution, e qual número.</span></div></li>
+<li><div><strong>O modelo de IA pago</strong><span>a ligação com ele ainda precisa ser construída. Antes, escolha qual será e o teto de gasto por mês. Assinatura de uso pessoal não pode atender clientes.</span></div></li>
+<li><div><strong>O WhatsApp</strong><span>pela API oficial da Meta (a ligação autorizada, paga por mensagem) ou pela Evolution (programa gratuito, não oficial, com risco de o número ser bloqueado).</span></div></li>
 <li><div><strong>A imobiliária-piloto e o servidor</strong><span>onde o sistema vai rodar.</span></div></li>
 </ul>
 </div>
@@ -519,14 +520,14 @@
 <div class="bloco">
 <h3>Como é conferido</h3>
 <p>Os testes tentam ler, alterar e apagar dados de outra imobiliária em cada uma das 32 tabelas do sistema. Todas as tentativas falham. Tabela nova sem essa proteção quebra os testes.</p>
-<p class="medido">Conferido a cada mudança, junto com os 407 testes automáticos.</p>
+<p class="medido">Conferido a cada mudança, junto com os 408 testes automáticos.</p>
 </div>
 <div class="bloco">
 <h3>O que mais fica separado</h3>
 <ul class="lista sim">
 <li><div><strong>Senhas de WhatsApp e de canais</strong><span>gravadas cifradas, nunca em texto aberto, e fora das mensagens de erro.</span></div></li>
 <li><div><strong>O gasto com IA</strong><span>orçamento por imobiliária; acabou, a IA para e a equipe é avisada.</span></div></li>
-<li><div><strong>A trilha de auditoria</strong><span>cada imobiliária tem a sua, encadeada para ninguém apagar uma linha sem deixar marca.</span></div></li>
+<li><div><strong>O histórico de quem fez o quê</strong><span>cada imobiliária tem a sua, com os registros ligados um ao outro, para ninguém apagar uma linha sem deixar marca.</span></div></li>
 </ul>
 </div>
 </div>
@@ -537,14 +538,14 @@
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
 <h2>O que você precisa ter, e o que a plataforma não promete</h2>
-<p class="sub"><strong>Para conhecer, basta um computador.</strong> Para atender clientes, os três itens de baixo.</p>
+<p class="sub"><strong>Para conhecer, você precisa dos dois primeiros itens.</strong> O terceiro é só para quem for atender clientes.</p>
 <div class="duas">
 <div class="bloco">
 <h3>Você precisa de</h3>
 <ul class="lista sim">
-<li><div><strong>Um computador com Linux e Docker para testar.</strong><span>Docker é um programa que roda o banco de dados numa caixa separada, sem bagunçar o computador. Testado em Linux em 14/12/2026.</span></div></li>
-<li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, sempre pedindo licença. Elas servem para instalar; não para atender os seus clientes.</span></div></li>
-<li><div><strong>Para atender de verdade: modelo de IA pago, WhatsApp e um servidor.</strong><span>A conta do modelo e da Meta é sua. A estimativa do projeto é de R$ 0,75 a R$ 1,65 por conversa com o WhatsApp oficial (cálculo de dezembro de 2026, ainda não medido com clientes).</span></div></li>
+<li><div><strong>Um computador com Linux.</strong><span>Também são precisos alguns programas gratuitos, como o Docker (guarda o banco de dados numa caixa separada) e o Node.js (abre o painel). A sua IA confere o que falta e pede licença para instalar. Testado em Linux em 16/12/2026; no Windows e no Mac ainda não foi testado.</span></div></li>
+<li><div><strong>O <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> ou o <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a>, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos e rodam programas no seu computador, pedindo licença. Dependem do plano da sua conta no Claude ou no ChatGPT. Elas servem para instalar; não para atender os seus clientes.</span></div></li>
+<li><div><strong>Para atender de verdade: modelo de IA pago, WhatsApp e um servidor.</strong><span>A conta do modelo e da Meta é sua. A estimativa do projeto é de R$ 0,75 a R$ 1,65 por conversa com o WhatsApp oficial (com 300 conversas, de R$ 186 a R$ 456 por mês), mais o servidor, de € 5 a € 37 por mês. Cálculo de dezembro de 2026, ainda não medido com clientes.</span></div></li>
 </ul>
 </div>
 <div class="bloco">
@@ -552,7 +553,7 @@
 <ul class="lista">
 <li><div><strong>Vender por você.</strong><span>Ela responde, qualifica e marca a visita. O fechamento é do corretor.</span></div></li>
 <li><div><strong>Funcionar sem cadastro em dia.</strong><span>Se o imóvel vendido continua marcado como disponível, a IA vai oferecê-lo.</span></div></li>
-<li><div><strong>Integração com o seu sistema atual.</strong><span>Hoje a entrada é por tela, planilha ou XML de portal. Ligação direta com outros sistemas imobiliários fica para depois do piloto.</span></div></li>
+<li><div><strong>Integração com o seu sistema atual.</strong><span>Hoje os imóveis entram por planilha ou pelo arquivo XML de portal. Ligação direta com outros sistemas imobiliários fica para depois do piloto.</span></div></li>
 </ul>
 </div>
 </div>
@@ -564,7 +565,7 @@
 <ol class="tres">
 <li><p>Abra o Claude Code ou o Codex numa pasta sua, num computador com Linux.</p></li>
 <li><p>Cole o pedido. A IA lê o projeto e explica o que ele faz, o que já foi testado e o que falta.</p></li>
-<li><p>Diga sim. Ela sobe a imobiliária de demonstração e abre o painel para você clicar.</p></li>
+<li><p>Diga sim. Ela abre uma imobiliária de demonstração: você conversa com o atendente como se fosse o cliente e vê a conversa chegar no painel.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
@@ -572,9 +573,12 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/imobtop2027 (o README, o TESTES.md e o ANTES_DE_USAR.md). Me explique em linguagem simples o que a plataforma faz, o que já foi testado e o que ainda falta para atender clientes de verdade. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, crie as senhas com "make env", suba com "make subir", rode "make teste" e me mostre o resultado. Depois rode "make semear-demo", "make web-build" e "make web-fundo", abra o painel em http://localhost:3740 e me diga como entrar como dono da imobiliária de demonstração. Não use nenhum modelo de IA pago nem WhatsApp real: a demonstração funciona com o atendente simulado.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/imobtop2027 (o README, o TESTES.md e o ANTES_DE_USAR.md). Me explique em linguagem simples o que a plataforma faz, o que já foi testado e o que ainda falta para atender clientes de verdade. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o projeto numa pasta minha, confira se tenho os programas que a parte "Instalação técnica" do README pede e me avise o que falta antes de instalar; rode "make demo"; abra http://localhost:8740/demo para eu conversar com o atendente simulado; depois abra o painel em http://localhost:3740 e me diga como entrar como dono da imobiliária de demonstração. Se eu quiser conferir os testes, rode "make teste". Não use nenhum modelo de IA pago nem WhatsApp real: a demonstração funciona com o atendente simulado.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<h3 style="margin-top:34px">É isto que abre no seu computador</h3>
+<div class="telas"><figure><img alt="Chat do site: o cliente pede um apartamento de 2 quartos, a IA mostra três imóveis e marca a visita" loading="lazy" src="assets/tela-chat.jpg"/><figcaption>O chat: você escreve como cliente e a IA simulada responde.</figcaption></figure>
+<figure><img alt="Painel da imobiliária com a lista de conversas, incluindo a visita que acabou de ser marcada" loading="lazy" src="assets/tela-painel.jpg"/><figcaption>O painel: a mesma conversa aparece para a equipe.</figcaption></figure></div>
 <div class="cartoes3">
 <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia o <a href="https://github.com/inematds/imobtop2027/blob/main/TESTES.md" target="_blank" rel="noopener">resultado dos testes</a> e as <a href="https://github.com/inematds/imobtop2027/blob/main/ANTES_DE_USAR.md" target="_blank" rel="noopener">decisões que faltam</a>.</p></div>
 <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador pronto. O repositório é <a href="https://github.com/inematds/imobtop2027" target="_blank" rel="noopener">github.com/inematds/imobtop2027</a>.</p></div>
@@ -586,9 +590,9 @@
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Conferido nos testes, em 13 e 14/12/2026</h2>
+<h2>Conferido nos testes, de 13 a 16/12/2026</h2>
 <div class="numeros">
-<div class="numero"><b>407</b><span>testes automáticos passando em 14/12/2026, depois das correções pedidas pela revisão independente.</span></div>
+<div class="numero"><b>408</b><span>testes automáticos passando em 16/12/2026, depois das correções pedidas pela revisão independente.</span></div>
 <div class="numero"><b>0 de 60</b><span>conversas de avaliação com preço, código ou horário sem fonte, conferidas por um segundo programa, separado do conferente. As 10 sem dado foram para um corretor.</span></div>
 <div class="numero"><b>60 de 60</b><span>respostas barradas quando a IA de teste foi feita para mentir de propósito, em 10 jeitos diferentes de inventar.</span></div>
 <div class="numero"><b>32</b><span>tabelas em que os testes tentam pegar dado de outra imobiliária, sem conseguir.</span></div>

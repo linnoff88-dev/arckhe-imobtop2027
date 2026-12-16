@@ -8,11 +8,12 @@ Nada aqui foi validado com WhatsApp real, modelo pago ou imobiliária-piloto (P-
 
 | Comando | Resultado |
 |---|---|
-| `uv run pytest` (14/12, após correções) | **407 passed, 2 skipped** (pulados: canário de rede e E2E de navegador, que têm alvo próprio) |
+| `uv run pytest` (16/12) | **408 passed, 2 skipped** (pulados: canário de rede e E2E de navegador, que têm alvo próprio) |
 | `make e2e-painel` (Playwright + Chromium) | **8 passed** |
 | `make e2e-cenario` | **10/10 passos** |
 | `make e2e-falhas` | **11 passed** |
 | T1.12 clone limpo (14/12): `git clone` → `cp .env` → `make subir` → `make teste` | **393 passed, 2 skipped** em 19,8 s (a suíte cresceu com os testes de T2.14) |
+| `make demo` numa cópia limpa (16/12), com banco e portas próprios e sem `node_modules`: `git clone` → `make env` → `make demo` → `/demo` | painel abre, login do dono entra, o chat responde com 3 imóveis e marca a visita. Na cópia, o Postgres usou a rede padrão do Docker, porque a máquina de teste não tinha faixa livre para rede nova |
 
 ## Por critério (CRITERIOS_ACEITACAO.md)
 

@@ -37,7 +37,7 @@ terceiros. A missão original está em [`MISSAO.md`](MISSAO.md) (não editar).
 | Fila e vigia | fila persistente no Postgres, efeito externo único (outbox), fila de mortos, vigia com batimento | `make e2e-falhas` → 11 passed |
 | Auditoria comercial | 7 regras diárias | `tests/auditoria` |
 
-Resultados completos por critério: [`TESTES.md`](TESTES.md). Suíte: **407 passed** (14/12/2026). A revisão independente de 14/12 reprovou a primeira versão (nota 4); os 10 defeitos foram corrigidos com teste e a conferência aprovou (nota 8).
+Resultados completos por critério: [`TESTES.md`](TESTES.md). Suíte: **408 passed** (16/12/2026). A revisão independente de 14/12 reprovou a primeira versão (nota 4); os 10 defeitos foram corrigidos com teste e a conferência aprovou (nota 8).
 
 ## Instalação técnica
 
@@ -46,11 +46,13 @@ Precisa de Linux com Docker, `make`, [uv](https://docs.astral.sh/uv/) (instala o
 ```bash
 git clone https://github.com/inematds/imobtop2027 && cd imobtop2027
 make env          # cria o .env com segredos aleatórios
-make subir        # banco, migrações e API
+make demo         # banco, API, dados fictícios, painel e atendente simulado
 make teste        # suíte inteira
-make semear-demo  # imobiliária de demonstração
-make web-build && make web-fundo   # painel em http://localhost:3740
 ```
+
+`make demo` abre o chat com o atendente simulado em http://localhost:8740/demo e o painel em
+http://localhost:3740. O acesso é `dono@demo.local`, com a senha `DEMO_SENHA` do arquivo `.env`. Conferido
+numa cópia limpa em 16/12/2026.
 
 ## O processo, do início ao fim
 

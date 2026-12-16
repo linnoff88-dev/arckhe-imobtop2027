@@ -113,7 +113,8 @@ def roteiro(msgs: list[dict], ferramentas: list[dict]) -> Resposta:
                 preco = _brl(x["preco_venda"]) if x.get("preco_venda") else f"{_brl(x['preco_aluguel'])}/mês"
                 q = f", {x['quartos']} quartos" if x.get("quartos") is not None else ""
                 link = f" {x['url']}" if x.get("url") else ""
-                linhas.append(f"• cód. {x['codigo']}: {x['titulo']} no {x['bairro']}{q}, {preco}.{link}")
+                bairro = "" if x["bairro"] and x["bairro"] in x["titulo"] else f" no {x['bairro']}"
+                linhas.append(f"• cód. {x['codigo']}: {x['titulo']}{bairro}{q}, {preco}.{link}")
             return Resposta("Encontrei estas opções:\n" + "\n".join(linhas) + "\nQuer agendar uma visita a algum deles?")
         if ult["nome"] == "horarios_visita":
             cod, dado = dado.get("codigo"), dado.get("horarios", [])

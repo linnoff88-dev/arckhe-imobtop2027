@@ -5,6 +5,11 @@ include .env.exemplo
 -include .env
 export
 
+# Sem .env, o make cria o arquivo e recomeça já com os segredos novos. Sem isto, o primeiro comando
+# criaria o banco com as senhas de exemplo e a API usaria as novas.
+.env:
+	@python3 scripts/criar_env.py
+
 .PHONY: env subir descer api migrar status-migracoes teste teste-rapido teste-isolamento \
         sql-sem-contexto tabelas-sem-politica motor-sem-rede semear-demo \
         web-deps web-build web-fundo worker worker-fundo demo
@@ -30,6 +35,7 @@ api-fundo:
 	@nohup uv run uvicorn apps.api.main:app --host 127.0.0.1 --port $(API_PORTA) > var/api.log 2>&1 & echo $$! > var/api.pid
 	@for i in $$(seq 1 30); do curl -sf localhost:$(API_PORTA)/saude >/dev/null && break; sleep 0.5; done
 	@curl -s localhost:$(API_PORTA)/saude; echo
+	@curl -s localhost:$(API_PORTA)/saude | grep -q '"ok":true' || { echo "ERRO: a API não respondeu ou não acessou o banco. Veja var/api.log"; exit 1; }
 
 migrar: env
 	$(PY) scripts/migrar.py
